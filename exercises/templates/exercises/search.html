@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise Finder - Search</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+        crossorigin="anonymous"
+    >
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .hero-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #00f260, #0575e6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: #a8dadc;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .search-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #1b4332;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-select {
+            border: 2px solid #52b788;
+            border-radius: 12px;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+
+        .form-select:focus {
+            border-color: #2d6a4f;
+            box-shadow: 0 0 0 0.25rem rgba(45, 106, 79, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .form-select:hover {
+            border-color: #40916c;
+        }
+
+        .btn-search {
+            background: linear-gradient(135deg, #52b788, #2d6a4f);
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(82, 183, 136, 0.4);
+        }
+
+        .btn-search:hover {
+            background: linear-gradient(135deg, #40916c, #1b4332);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(82, 183, 136, 0.6);
+        }
+
+        .btn-search:active {
+            transform: translateY(-1px);
+        }
+
+        .filter-icon {
+            font-size: 1.3rem;
+        }
+
+        .quick-tips {
+            background: rgba(82, 183, 136, 0.1);
+            border-left: 4px solid #52b788;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .quick-tips h5 {
+            color: #1b4332;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .quick-tips ul {
+            margin: 0;
+            padding-left: 1.5rem;
+            color: #2d6a4f;
+        }
+
+        .quick-tips li {
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-card {
+                padding: 2rem;
+            }
+
+            .btn-search {
+                padding: 0.9rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="hero-icon">💪</div>
+            <h1>Exercise Finder</h1>
+            <p>Find the perfect workout for your fitness goals</p>
+            
+            {% if user.is_authenticated %}
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;">
+                <a href="{% url 'bookmarks_list' %}" style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #52b788, #2d6a4f); color: white; padding: 0.7rem 1.5rem; border-radius: 10px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                    🔖 My Bookmarks
+                </a>
+                <a href="{% url 'my_training_plans' %}" style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #0077b6, #023e8a); color: white; padding: 0.7rem 1.5rem; border-radius: 10px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                    📋 My Plans
+                </a>
+                <a href="{% url 'create_training_plan' %}" style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #f77f00, #d62828); color: white; padding: 0.7rem 1.5rem; border-radius: 10px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                    ➕ Create Plan
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="search-container">
+            <div class="search-card">
+                <form action="/exercises/" method="GET">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="muscle" class="form-label">
+                                <span class="filter-icon">🎯</span>
+                                Target Muscle
+                            </label>
+                            <select class="form-select" id="muscle" name="muscle" required>
+                                <option value="all">All Muscles</option>
+                                {% for muscle in muscles %}
+                                <option value="{{ muscle|lower }}">{{ muscle|title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label for="equipment" class="form-label">
+                                <span class="filter-icon">🏋️</span>
+                                Equipment
+                            </label>
+                            <select class="form-select" id="equipment" name="equipment" required>
+                                <option value="all">All Equipment</option>
+                                {% for equip in equipments %}
+                                <option value="{{ equip|lower }}">{{ equip|title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-search">
+                        🔍 Search Exercises
+                    </button>
+                </form>
+
+                <div class="quick-tips">
+                    <h5>💡 Quick Tips</h5>
+                    <ul>
+                        <li>Select at least one filter (muscle or equipment)</li>
+                        <li>Combine both filters for more specific results</li>
+                        <li>Click on any exercise for detailed instructions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"
+    ></script>
+</body>
+</html>

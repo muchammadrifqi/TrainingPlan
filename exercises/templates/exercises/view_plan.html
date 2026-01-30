@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ training_plan.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .header-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #52b788, #2d6a4f);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, #40916c, #1b4332);
+            color: white;
+        }
+
+        .plan-title {
+            color: #1b4332;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #52b788, #40916c);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-download:hover {
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .day-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #52b788;
+        }
+
+        .day-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1b4332;
+        }
+
+        .rest-badge {
+            background: linear-gradient(135deg, #ffd166, #f77f00);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .target-muscles {
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #52b788;
+        }
+
+        .target-label {
+            font-weight: 700;
+            color: #2d6a4f;
+            margin-bottom: 0.5rem;
+        }
+
+        .muscle-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .muscle-tag {
+            background: linear-gradient(135deg, #52b788, #40916c);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-weight: 600;
+        }
+
+        .exercises-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .exercise-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .exercise-item:hover {
+            border-color: #52b788;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(82, 183, 136, 0.2);
+        }
+
+        .exercise-number {
+            background: linear-gradient(135deg, #52b788, #40916c);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .exercise-gif {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            border-radius: 10px;
+            padding: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .exercise-details {
+            flex: 1;
+        }
+
+        .exercise-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1b4332;
+            margin-bottom: 0.5rem;
+        }
+
+        .exercise-specs {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2d6a4f;
+            font-weight: 600;
+        }
+
+        .spec-label {
+            color: #52b788;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .plan-title {
+                font-size: 2rem;
+            }
+
+            .exercise-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .exercise-specs {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <a href="{% url 'my_training_plans' %}" class="back-button">
+                ← Back to My Plans
+            </a>
+
+            <h1 class="plan-title">{{ training_plan.name }}</h1>
+
+            <div class="action-buttons">
+                <a href="{% url 'export_training_plan_pdf' training_plan.id %}" class="btn-download">
+                    📄 Download PDF
+                </a>
+            </div>
+        </div>
+
+        {% for day_data in days_data %}
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-name">{{ day_data.day }}</div>
+                {% if day_data.is_rest %}
+                <div class="rest-badge">🛌 Rest Day</div>
+                {% endif %}
+            </div>
+
+            {% if not day_data.is_rest %}
+                {% if day_data.target_muscles %}
+                <div class="target-muscles">
+                    <div class="target-label">🎯 Target Muscles:</div>
+                    <div class="muscle-tags">
+                        {% for muscle in day_data.target_muscles %}
+                        <span class="muscle-tag">{{ muscle|title }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if day_data.exercises %}
+                <div class="exercises-grid">
+                    {% for exercise in day_data.exercises %}
+                    <div class="exercise-item">
+                        <div class="exercise-number">{{ exercise.order }}</div>
+                        
+                        <img src="{{ exercise.gifUrl }}" alt="{{ exercise.name }}" class="exercise-gif">
+
+                        <div class="exercise-details">
+                            <div class="exercise-name">{{ exercise.name|title }}</div>
+                            <div class="exercise-specs">
+                                <div class="spec-item">
+                                    <span class="spec-label">Sets:</span>
+                                    <span>{{ exercise.sets }}</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Reps:</span>
+                                    <span>{{ exercise.reps }}</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Rest:</span>
+                                    <span>{{ exercise.rest }}s</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div style="text-align: center; color: #6c757d; padding: 2rem;">
+                    No exercises generated for this day
+                </div>
+                {% endif %}
+            {% else %}
+                <div style="text-align: center; color: #6c757d; padding: 3rem; font-size: 1.2rem;">
+                    💤 Take a break and recover!
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookmarked Exercises</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+        crossorigin="anonymous"
+    >
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .header-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #52b788, #2d6a4f);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(135deg, #40916c, #1b4332);
+            transform: translateX(-5px);
+            color: white;
+        }
+
+        .page-title {
+            color: #1b4332;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .subtitle {
+            color: #52b788;
+            font-size: 1.1rem;
+        }
+
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .exercise-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(82, 183, 136, 0.4);
+        }
+
+        .exercise-image {
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            border-bottom: 3px solid #52b788;
+            padding: 1rem;
+        }
+
+        .exercise-content {
+            padding: 1.5rem;
+        }
+
+        .exercise-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1b4332;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .exercise-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            padding: 0.4rem 0.9rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .badge.muscle {
+            background: linear-gradient(135deg, #74c69d, #52b788);
+            color: white;
+        }
+
+        .badge.equipment {
+            background: linear-gradient(135deg, #95d5b2, #74c69d);
+            color: #1b4332;
+        }
+
+        .bookmark-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-view {
+            flex: 1;
+            background: linear-gradient(135deg, #52b788, #40916c);
+            color: white;
+            border: none;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view:hover {
+            background: linear-gradient(135deg, #40916c, #2d6a4f);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-remove {
+            background: linear-gradient(135deg, #ef476f, #d62839);
+            color: white;
+            border: none;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-remove:hover {
+            background: linear-gradient(135deg, #d62839, #c1121f);
+            transform: translateY(-2px);
+        }
+
+        .notes-section {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 3px solid #52b788;
+        }
+
+        .notes-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #52b788;
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-text {
+            color: #2d6a4f;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-state h3 {
+            color: #1b4332;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            color: #52b788;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .exercise-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <a href="{% url 'search_page' %}" class="back-button">
+                ← Back to Search
+            </a>
+
+            <h1 class="page-title">
+                🔖 My Bookmarks
+            </h1>
+            <p class="subtitle">Your saved exercises for quick access</p>
+        </div>
+
+        {% if exercises %}
+        <div class="exercise-grid">
+            {% for exercise in exercises %}
+            <div class="exercise-card">
+                <img
+                    src="{{ exercise.gifUrl }}"
+                    alt="{{ exercise.name }}"
+                    class="exercise-image"
+                    loading="lazy"
+                >
+
+                <div class="exercise-content">
+                    <div class="exercise-name">
+                        {{ exercise.name|title }}
+                    </div>
+
+                    <div class="exercise-meta">
+                        {% for muscle in exercise.targetMuscles %}
+                        <span class="badge muscle">
+                            💪 {{ muscle }}
+                        </span>
+                        {% endfor %}
+
+                        {% for equip in exercise.equipments %}
+                        <span class="badge equipment">
+                            🎯 {{ equip }}
+                        </span>
+                        {% endfor %}
+                    </div>
+
+                    {% if exercise.notes %}
+                    <div class="notes-section">
+                        <div class="notes-label">📝 Your Notes:</div>
+                        <div class="notes-text">{{ exercise.notes }}</div>
+                    </div>
+                    {% endif %}
+
+                    <div class="bookmark-actions">
+                        <a href="{% url 'exercise_detail' exercise.exerciseId %}" class="btn-view">
+                            View Details
+                        </a>
+                        <form method="POST" action="{% url 'delete_bookmark' exercise.exerciseId %}" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="bookmarks_list">
+                            <button type="submit" class="btn-remove" onclick="return confirm('Remove this bookmark?')">
+                                🗑️
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <h3>📌 No bookmarks yet</h3>
+            <p>Start exploring exercises and bookmark your favorites!</p>
+            <a href="{% url 'search_page' %}" class="back-button" style="display: inline-flex; margin-top: 1rem;">
+                🔍 Browse Exercises
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"
+    ></script>
+</body>
+</html>

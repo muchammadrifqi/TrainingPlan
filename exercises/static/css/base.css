@@ -1,0 +1,76 @@
+/* Base Styles with Green & White Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%);
+    min-height: 100vh;
+}
+
+/* Custom Bootstrap Override */
+.btn-success {
+    background: linear-gradient(135deg, #2e7d32 0%, #43a047 100%);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+}
+
+.btn-outline-success {
+    border-color: #43a047;
+    color: #43a047;
+}
+
+.btn-outline-success:hover {
+    background-color: #43a047;
+    border-color: #43a047;
+}
+
+/* Back Button */
+.back-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: white;
+    color: #2e7d32;
+    text-decoration: none;
+    border-radius: 25px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: transform 0.2s;
+    border: 2px solid #43a047;
+}
+
+.back-button:hover {
+    transform: translateY(-2px);
+    background: #43a047;
+    color: white;
+}
+
+/* Tags */
+.badge {
+    font-weight: 500;
+    padding: 8px 12px;
+    font-size: 0.85em;
+}
+
+.badge.muscle {
+    background-color: #c8e6c9;
+    color: #1b5e20;
+}
+
+.badge.equipment {
+    background-color: #a5d6a7;
+    color: #2e7d32;
+}
+
+.badge.body-part {
+    background-color: #81c784;
+    color: #1b5e20;
+}
